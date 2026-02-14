@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin - Photographers</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Photographers</h2>
+    <a th:href="@{/admin/photographer/add}" class="btn btn-success mb-2">Add Photographer</a>
+    
+
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Rate</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${photographers}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.rate}"></td>
+            <td th:text="${p.location}"></td>
+            <td>
+                <a th:href="@{/admin/photographer/edit/{id}(id=${p.id})}" class="btn btn-primary btn-sm">Edit</a>
+                <a th:href="@{/admin/photographer/delete/{id}(id=${p.id})}" class="btn btn-danger btn-sm">Delete</a>
+                <a th:href="@{/admin/photographer/{id}/portfolio(id=${p.id})}" class="btn btn-info btn-sm">Portfolio</a>
+                <a th:href="@{/admin/photographer/{id}/availability(id=${p.id})}" class="btn btn-warning btn-sm">Availability</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

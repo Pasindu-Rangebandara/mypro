@@ -1,0 +1,6 @@
+<!-- signup.html -->
+<form th:action="@{/auth/signup}" th:object="${user}" method="post">
+    <input type="text" th:field="*{username}" placeholder="Username"/>
+    <input type="password" th:field="*{password}" placeholder="Password"/>
+    <button type="submit">Sign Up</button>
+</form>
